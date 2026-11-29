@@ -5,9 +5,11 @@
 
 import os
 import time
+
 import psycopg2
 from flask import Flask, Response, g, jsonify, request
 from prometheus_client import CONTENT_TYPE_LATEST, Histogram, generate_latest
+
 app = Flask(__name__)
 # Same metric name/labels as auth-service so one Grafana query covers both.
 HTTP_DURATION = Histogram(
