@@ -44,11 +44,11 @@ pipeline {
         '''
       }
     }
-    stage('Build image (arm64)') {
+    stage('Build image (amd64)') {
       steps {
         sh '''
           set -eu
-          docker build --pull \
+          docker build --pull --platform linux/amd64 \
             -t "${IMAGE_NAME}:${IMAGE_TAG}" \
             -t "${IMAGE_NAME}:latest" \
             .
