@@ -2,7 +2,7 @@
 // Deployment is done by Argo CD, which watches microservices-app-config (apps/payment-service).
 // Jenkins holds NO cluster credentials (no kubeconfig).
 pipeline {
-  agent any
+  agent { label 'docker' }
   options {
     timestamps()
     disableConcurrentBuilds()
